@@ -24,7 +24,10 @@ jobs:
   security-checks:
     runs-on: ubuntu-latest
     steps:
+    
     - uses: actions/checkout@v4 
+      with:
+        fetch-depth: 0
     - name: Trivy installation
       run: |
         sudo apt-get install wget gnupg
@@ -40,7 +43,7 @@ jobs:
       run: sudo apt install gitleaks -y
 
     - name: Git leaks code scan
-      run: git leaks detect source . -r gitleaks-report.json -f json
+      run: gitleaks detect --source . -r gitleaks-report.json -f json
       
 
     
